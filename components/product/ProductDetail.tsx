@@ -10,6 +10,9 @@ import { imageUrl, isUnoptimized } from "@/lib/images";
 import type { Product } from "@/lib/queries/products";
 import type { ChangelogEntry } from "@/lib/queries/changelog";
 
+/** 스크린샷이 폰 세로 캡처인 제품. 이미지를 틀 안에 줄여 넣는다. */
+const PORTRAIT_SHOTS = new Set(["lastcall", "financial-ai-agent"]);
+
 /**
  * 제품 상세.
  *
@@ -168,7 +171,7 @@ export async function ProductDetail({
             unoptimized={p.images[0] ? isUnoptimized(p.images[0].path) : undefined}
             alt={p.images[0]?.alt ?? p.name}
             imageClassName={
-              p.slug === "lastcall"
+              PORTRAIT_SHOTS.has(p.slug)
                 ? "h-[460px] w-full object-contain p-3 sm:h-[560px] sm:p-5"
                 : undefined
             }
@@ -186,7 +189,8 @@ export async function ProductDetail({
         images={p.images}
         videoUrl={p.videoUrl}
         demoUrl={p.demoUrl}
-        compactImages={p.slug === "lastcall"}
+        // 폰 세로 캡처를 쓰는 제품. 가로 틀에 그대로 넣으면 이미지가 화면 몇 배로 길어진다
+        compactImages={PORTRAIT_SHOTS.has(p.slug)}
       />
 
       {p.description && (
