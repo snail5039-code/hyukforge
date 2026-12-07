@@ -167,7 +167,8 @@ function isMeaningful(subject) {
   if (/^(docs|chore|test|style|ci|build)(\([^)]*\))?:/i.test(subject)) return false;
   if (/^(readme|update|merge|wip|test|[a-z]|\d+)$/i.test(subject.trim())) return false;
   return /^(feat|fix|perf|refactor|release)(\([^)]*\))?!?:/i.test(subject)
-    || /(기능|추가|수정|개선|개편|배포|완성|보안|오류|버그|안정)/.test(subject);
+    // '갱신' — 금융 AI 에이전트의 날마다 마감 커밋("마감 리포트와 README 갱신")이 빠지던 것을 막는다
+    || /(기능|추가|수정|개선|개편|갱신|배포|완성|보안|오류|버그|안정)/.test(subject);
 }
 
 async function hasEntryOn(productId, entryDate) {

@@ -7,6 +7,13 @@
       "runtimeArgs": ["run", "dev"],
       "port": 3000,
       "autoPort": false
+    },
+    {
+      "name": "lastcall-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/puh/multicam/lastcall/lastcall-app-sdk54", "run", "web", "--", "--port", "8081"],
+      "port": 8081,
+      "autoPort": false
     }
   ]
 }
