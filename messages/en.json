@@ -26,7 +26,20 @@
     "featured": "One at a time",
     "prev": "Previous product",
     "next": "Next product",
-    "wip": "What I'm working on"
+    "wip": "What I'm working on",
+    "latest": "Latest",
+    "trustFree": "All free",
+    "trustNoAds": "No ads",
+    "trustSource": "{count} open source",
+    "unitProducts": "apps",
+    "benchKicker": "On the workbench",
+    "benchTitle": "What I am working on",
+    "benchLead": "Not just finished things. Here are the products I touched most recently and their latest log entry.",
+    "allChangelog": "Full changelog",
+    "productsTitle": "{count} things built so far",
+    "makerTitle": "One person makes all of this",
+    "makerBody": "I build the things that bug me day to day. Leave bugs and requests on the board.",
+    "makerCta": "Go to the board"
   },
   "stats": {
     "products": "Built",
@@ -59,10 +72,19 @@
     "size": "Size",
     "downloads": "Downloads",
     "platform": "Platform",
-      "updated": "Updated",
-      "status": "Status",
-      "implementation": { "label": "Implementation", "implemented": "Implemented", "in_progress": "In progress" },
-      "deployment": { "label": "Deployment", "deployed": "Deployed", "not_deployed": "Not deployed", "suspended": "Deployment suspended" },
+    "updated": "Updated",
+    "status": "Status",
+    "implementation": {
+      "label": "Implementation",
+      "implemented": "Implemented",
+      "in_progress": "In progress"
+    },
+    "deployment": {
+      "label": "Deployment",
+      "deployed": "Deployed",
+      "not_deployed": "Not deployed",
+      "suspended": "Deployment suspended"
+    },
     "price": "Price",
     "source": "Source",
     "sourcePrivate": "Private",
@@ -73,7 +95,8 @@
     "loginRequired": "Sign in to download",
     "prevPage": "Previous page",
     "nextPage": "Next page",
-    "count": "{count}"
+    "count": "{count}",
+    "details": "Details"
   },
   "auth": {
     "signIn": "Sign in",

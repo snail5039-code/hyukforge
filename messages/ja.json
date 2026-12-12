@@ -26,7 +26,20 @@
     "featured": "作ったものを一つずつ",
     "prev": "前の製品",
     "next": "次の製品",
-    "wip": "いま作っているもの"
+    "wip": "いま作っているもの",
+    "latest": "最新の記録",
+    "trustFree": "すべて無料",
+    "trustNoAds": "広告なし",
+    "trustSource": "ソース公開 {count}件",
+    "unitProducts": "件",
+    "benchKicker": "いま作業台の上に",
+    "benchTitle": "最近手をつけているもの",
+    "benchLead": "完成品だけを並べません。最近触った製品と最新の開発記録をそのまま見せます。",
+    "allChangelog": "開発記録をすべて見る",
+    "productsTitle": "作ったもの {count}件",
+    "makerTitle": "作っているのは一人です",
+    "makerBody": "日々不便だったものを一つずつ作っています。バグや要望は掲示板へどうぞ。",
+    "makerCta": "掲示板へ"
   },
   "stats": {
     "products": "作ったもの",
@@ -59,10 +72,19 @@
     "size": "サイズ",
     "downloads": "ダウンロード数",
     "platform": "動作環境",
-      "updated": "更新",
-      "status": "状態",
-      "implementation": { "label": "実装", "implemented": "実装完了", "in_progress": "実装中" },
-      "deployment": { "label": "配布", "deployed": "配布中", "not_deployed": "未配布", "suspended": "配布停止" },
+    "updated": "更新",
+    "status": "状態",
+    "implementation": {
+      "label": "実装",
+      "implemented": "実装完了",
+      "in_progress": "実装中"
+    },
+    "deployment": {
+      "label": "配布",
+      "deployed": "配布中",
+      "not_deployed": "未配布",
+      "suspended": "配布停止"
+    },
     "price": "価格",
     "source": "ソース",
     "sourcePrivate": "非公開",
@@ -73,7 +95,8 @@
     "loginRequired": "受け取るにはログインが必要です",
     "prevPage": "前のページ",
     "nextPage": "次のページ",
-    "count": "{count}件"
+    "count": "{count}件",
+    "details": "詳しく見る"
   },
   "auth": {
     "signIn": "ログイン",

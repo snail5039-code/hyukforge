@@ -22,8 +22,8 @@ export async function Nav() {
   ];
 
   return (
-    <nav className="sticky top-0 z-30 border-b border-line bg-bg">
-      <div className="relative mx-auto flex h-[58px] max-w-page items-center gap-5 px-gutter sm:gap-7">
+    <nav className="sticky top-0 z-30 border-b border-line bg-[color-mix(in_srgb,var(--color-bg)_72%,transparent)] backdrop-blur-[14px] backdrop-saturate-[1.4]">
+      <div className="relative mx-auto flex h-16 max-w-page items-center gap-3 px-gutter sm:gap-4">
         {/* 마크는 28px 미만으로 줄이지 않는다 — 사선 디테일이 뭉개진다.
             로고 PNG는 다크 배경 기준 잉크색이라 라이트 테마에서는 안 보인다.
             scripts/brand.mjs가 뽑은 라이트 변형(*.light.png)으로 통째로 바꿔 낀다
@@ -67,12 +67,12 @@ export async function Nav() {
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-[2px] md:flex">
           {items.map((it) => (
             <li key={it.href}>
               <Link
                 href={it.href}
-                className="text-[13.5px] text-mute transition-colors hover:text-ink"
+                className="rounded-[8px] px-3 py-[7px] text-[14px] text-mute transition-colors hover:bg-panel-3 hover:text-ink"
               >
                 {it.label}
               </Link>
@@ -93,7 +93,7 @@ export async function Nav() {
         <AdminOnly>
           <Link
             href="/admin"
-            className="hidden border border-dashed border-amber px-[10px] py-[5px] font-mono text-[11.5px] tracking-tag text-amber transition-colors hover:bg-amber hover:text-on-amber sm:block"
+            className="hidden rounded-[8px] border border-dashed border-amber px-[10px] py-[5px] font-mono text-[11.5px] text-amber transition-colors hover:bg-amber hover:text-on-amber sm:block"
           >
             ADMIN
           </Link>

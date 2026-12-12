@@ -57,9 +57,9 @@ export function NotificationBell() {
     <Link
       href="/me"
       aria-label={`${t("notif.title")} ${count}`}
-      className="flex items-center gap-[6px] border border-amber px-[9px] py-[5px] font-mono text-[12px] text-amber transition-colors hover:bg-amber hover:text-on-amber"
+      className="flex items-center gap-[6px] rounded-[10px] border border-amber px-[10px] py-[6px] font-mono text-[12px] text-amber transition-colors hover:bg-amber hover:text-on-amber"
     >
-      <span className="size-[6px] bg-amber" aria-hidden />
+      <span className="size-[6px] rounded-full bg-amber" aria-hidden />
       {count > 99 ? "99+" : count}
     </Link>
   );

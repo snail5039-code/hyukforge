@@ -26,7 +26,20 @@
     "featured": "Un par un",
     "prev": "Produit précédent",
     "next": "Produit suivant",
-    "wip": "Ce sur quoi je travaille"
+    "wip": "Ce sur quoi je travaille",
+    "latest": "Récent",
+    "trustFree": "Tout est gratuit",
+    "trustNoAds": "Sans publicité",
+    "trustSource": "{count} en open source",
+    "unitProducts": "apps",
+    "benchKicker": "Sur l’établi",
+    "benchTitle": "Ce sur quoi je travaille",
+    "benchLead": "Pas seulement des choses finies. Voici les produits modifiés récemment et leur dernière entrée de journal.",
+    "allChangelog": "Journal complet",
+    "productsTitle": "{count} choses construites",
+    "makerTitle": "Une seule personne fait tout ça",
+    "makerBody": "Je construis ce qui me gêne au quotidien. Signalez bugs et souhaits sur le forum.",
+    "makerCta": "Aller au forum"
   },
   "stats": {
     "products": "Réalisés",
@@ -59,10 +72,19 @@
     "size": "Taille",
     "downloads": "Téléchargements",
     "platform": "Plateforme",
-      "updated": "Mis à jour",
-      "status": "Statut",
-      "implementation": { "label": "Implémentation", "implemented": "Implémenté", "in_progress": "En cours" },
-      "deployment": { "label": "Déploiement", "deployed": "Déployé", "not_deployed": "Non déployé", "suspended": "Déploiement suspendu" },
+    "updated": "Mis à jour",
+    "status": "Statut",
+    "implementation": {
+      "label": "Implémentation",
+      "implemented": "Implémenté",
+      "in_progress": "En cours"
+    },
+    "deployment": {
+      "label": "Déploiement",
+      "deployed": "Déployé",
+      "not_deployed": "Non déployé",
+      "suspended": "Déploiement suspendu"
+    },
     "price": "Prix",
     "source": "Code source",
     "sourcePrivate": "Privé",
@@ -73,7 +95,8 @@
     "loginRequired": "Connectez-vous pour télécharger",
     "prevPage": "Page précédente",
     "nextPage": "Page suivante",
-    "count": "{count}"
+    "count": "{count}",
+    "details": "Voir le détail"
   },
   "auth": {
     "signIn": "Se connecter",

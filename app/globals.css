@@ -1,43 +1,42 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────
-   HyukForge 디자인 토큰 — 워크벤치 톤
+   HyukForge 디자인 토큰 — 단조 공방 톤 (2026-12 개편)
    규칙 전문: docs/DESIGN.md
-   · 강조색은 앰버 하나뿐. 화면당 3~4곳까지.
-   · 구분은 1px 선으로만. 그라데이션·글로우·둥근 모서리 금지.
+   · 강조색은 앰버 하나뿐. 분류색은 분류를 알리는 자리에만.
+   · 면은 세 단계 밝기(panel → panel-2 → panel-3)로 겹쳐 깊이를 낸다.
+   · 모서리는 둥글게, 그림자는 은은하게. 로고의 사선(/)을 장식으로 되풀이한다.
    · 기본은 다크. 라이트는 사용자가 켜는 선택지다 (아래 [data-theme="light"]).
    ────────────────────────────────────────────────────────── */
 
 @theme {
-  /* 바탕과 글자 — bg는 로고 배경(#060606)과 정확히 같다.
-     로고 이미지를 올려도 이음매가 보이지 않게 하려는 것. */
-  --color-bg: #060606;
-  --color-panel: #0b0b0a;
-  --color-ink: #edeae4; /* 순백이 아니라 살짝 따뜻하게 */
-  /* 보조 글자. 바탕 대비 mute 10.9:1, dim 6.7:1 — AA 최소선(4.5:1)보다
-     한참 위로 올렸다. 이전 값(mute 8.0:1 / dim 5.0:1)도 계산상 AA는
-     통과했지만, 작은 모노 글자 + 넓은 자간 조합에서 실제로는 흐릿하게
-     느껴진다는 피드백을 반영해 한 단계 더 밝혔다. */
-  --color-mute: #c3bdb3;
-  --color-dim: #9a948a;
+  /* 바탕과 면 — 순검정이 아니라 살짝 따뜻한 검정. 면은 위로 갈수록 밝다. */
+  --color-bg: #0a0908;
+  --color-panel: #11100e;
+  --color-panel-2: #171512;
+  --color-panel-3: #1f1c18;
+  --color-ink: #f4f0e9;
+  /* 보조 글자. 바탕 대비 mute 9.4:1, dim 4.9:1 — 둘 다 AA(4.5:1) 위 */
+  --color-mute: #b8b0a4;
+  --color-dim: #8a8277;
 
-  /* 선 — 장식용 실선이라 글자 기준(AA)을 적용하지 않는다.
-     다만 예전 값은 거의 보이지 않아 구조가 읽히지 않았다. 한 단계씩 올렸다. */
-  --color-line: #2a2723;
-  --color-edge: #3b3630; /* 강한 테두리 */
+  /* 선 — 바탕색에 따라 자연스럽게 섞이도록 반투명으로 둔다 */
+  --color-line: rgb(255 236 210 / 0.08);
+  --color-edge: rgb(255 236 210 / 0.14);
 
-  /* 유일한 강조색 — 로고 앰버에서 뽑았다 (scripts/brand.mjs analyze).
-     중앙값 #E29B2E, 밝은쪽 #EEA430. bg 대비 8.4:1로 본문 크기에도 안전. */
-  --color-amber: #e29b2e;
-  --color-amber-hi: #eea430;
-  --color-on-amber: #12100c;
+  /* 유일한 강조색 — 로고 앰버를 한 단계 밝혔다. bg 대비 9.6:1 */
+  --color-amber: #f0a93b;
+  --color-amber-hi: #e0901c;
+  --color-on-amber: #140f07;
+  /* 떨어진 숫자(수익률 하락 등)에만 쓴다 */
+  --color-down: #e0785e;
 
-  /* 분류색 — 태그 테두리·글자에만. 배경으로 칠하지 않는다. */
-  --color-office: #6e9e7a;
-  --color-games: #c4563e;
-  --color-utils: #7a8ca8;
-  --color-webapp: #a88a5e;
-  --color-labs: #8f7aa8;
+  /* 분류색 — 분류 표시와 카드 바탕의 옅은 물들임에 쓴다 */
+  --color-office: #7fbf8e;
+  --color-games: #e0785e;
+  --color-utils: #86a5d6;
+  --color-webapp: #d8b07a;
+  --color-labs: #a993d1;
 
   /* 글꼴 — 둘 다 SIL Open Font License. 상업적 사용에 제약이 없다.
      Pretendard  직접 호스팅 (scripts/fonts.mjs)
@@ -48,46 +47,64 @@
     Consolas, monospace;
 
   /* 반복되는 크기 */
-  --text-label: 0.6875rem; /* 11px — mono 대문자 라벨 */
+  --text-label: 0.75rem; /* 12px — 작은 설명 라벨 */
   --text-data: 0.75rem; /* 12px — 버전·용량·날짜 */
-  --text-tag: 0.6875rem; /* 11px — 분류 태그 */
+  --text-tag: 0.75rem; /* 12px — 분류·상태 알약 */
 
-  --tracking-label: 0.14em;
-  --tracking-tag: 0.1em;
+  --tracking-label: 0.02em;
+  --tracking-tag: 0.01em;
   --tracking-mark: 0.22em; /* 로고 워드마크 */
-  --tracking-btn: 0.08em;
+  --tracking-btn: 0;
+
+  /* 모서리 — 카드 18, 큰 판 22, 버튼 11 */
+  --radius-btn: 11px;
+  --radius-card: 18px;
+  --radius-panel: 22px;
+
+  /* 그림자 — 위쪽 1px 하이라이트 + 아래로 넓게 퍼지는 그늘 */
+  --shadow-card: inset 0 1px 0 rgb(255 240 220 / 0.05),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+  --shadow-float: 0 20px 40px -18px rgb(0 0 0 / 0.6);
+  --shadow-window: 0 40px 80px -30px rgb(0 0 0 / 0.75),
+    0 0 0 1px rgb(0 0 0 / 0.2);
 
   /* 레이아웃 */
-  --spacing-gutter: 1.75rem; /* 28px */
-  --container-page: 1180px;
+  --spacing-gutter: 2rem; /* 32px */
+  --container-page: 1200px;
 }
 
 /* 라이트 테마 — data-theme="light"일 때만 켜진다. 기본은 여전히 다크다.
    토글은 components/layout/ThemeToggle.tsx, 적용 시점은
-   app/[locale]/layout.tsx의 인라인 스크립트(깜빡임 방지) 참고.
-   눈대중으로 정하지 않고 위 다크 값과 같은 방식으로 대비를 재서 골랐다. */
+   app/[locale]/layout.tsx의 인라인 스크립트(깜빡임 방지) 참고. */
 :root[data-theme="light"] {
-  --color-bg: #f5f3ee;
+  --color-bg: #f6f3ee;
   --color-panel: #ffffff;
-  --color-ink: #17140f;
-  --color-mute: #38342c; /* bg 대비 11.2:1 — 다크와 같은 이유로 한 단계 더 진하게 */
-  --color-dim: #57524a; /* bg 대비 7.0:1 */
-  --color-line: #e4dfd6;
-  --color-edge: #c9c2b4;
+  --color-panel-2: #fbf9f5;
+  --color-panel-3: #f1ece4;
+  --color-ink: #1a1611;
+  --color-mute: #4f483e; /* bg 대비 8.4:1 */
+  --color-dim: #6e6559; /* bg 대비 5.3:1 */
+  --color-line: rgb(40 30 15 / 0.08);
+  --color-edge: rgb(40 30 15 / 0.15);
 
-  /* 다크의 앰버(#E29B2E)는 밝은 바탕에서 텍스트로 쓰면 대비 2:1 대라 보이지 않는다.
-     같은 색상, 더 어두운 톤으로 내려서 4.5:1 이상을 맞췄다. 버튼 위 글자색도
-     반대로 뒤집는다(어두운 앰버 위라 밝은 글자가 필요). */
-  --color-amber: #8f5e00; /* bg 대비 5.0:1 */
-  --color-amber-hi: #7a4f00;
-  --color-on-amber: #fffbf3;
+  /* 다크의 앰버는 밝은 바탕에서 글자로 쓰면 대비가 모자란다.
+     같은 색상에서 톤만 내려 4.5:1 이상을 맞췄다. */
+  --color-amber: #a56500; /* bg 대비 4.7:1 */
+  --color-amber-hi: #8a5400;
+  --color-on-amber: #fffaf2;
+  --color-down: #b0472d;
 
-  /* 분류색도 앰버와 같은 이유로 전부 내렸다 (원래 값은 밝은 바탕 대비 3:1 미만). */
-  --color-office: #3f6b4a;
-  --color-games: #a3341c;
-  --color-utils: #46536a;
-  --color-webapp: #7a5f38;
-  --color-labs: #5c4a78;
+  --color-office: #3d8350;
+  --color-games: #b0472d;
+  --color-utils: #3f679f;
+  --color-webapp: #8a5f26;
+  --color-labs: #6e55a3;
+
+  --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 24px 50px -28px rgb(70 50 20 / 0.35);
+  --shadow-float: 0 18px 36px -20px rgb(60 40 10 / 0.4);
+  --shadow-window: 0 40px 70px -32px rgb(60 40 10 / 0.45),
+    0 0 0 1px rgb(0 0 0 / 0.03);
 }
 
 @layer base {
@@ -104,11 +121,26 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* 둥근 모서리는 기본값이 0이다. 예외를 두지 않는다. */
-  *,
-  *::before,
-  *::after {
-    border-radius: 0;
+  /* 바탕 질감 — 아주 옅은 노이즈. 평평한 단색이 플라스틱처럼 보이는 걸 막는다.
+     z-index -1 이라 내용 아래에 깔리고, 클릭을 가로채지 않는다. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="light"] body::before {
+    opacity: 0.035;
+  }
+
+  /* 입력칸은 어디서 그리든 버튼과 같은 둥근 모서리. 관리·게시판 폼까지 한 번에 맞춘다. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    border-radius: var(--radius-btn);
   }
 
   ::selection {
@@ -117,19 +149,125 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-amber);
+    outline: 2px solid var(--color-amber);
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* 섹션 라벨 — mono 대문자. 화면 곳곳에서 반복된다. */
+  /* 작은 설명 라벨. 값 위에 붙는다. 예전처럼 mono 대문자로 소리치지 않는다. */
   .u-label {
-    font-family: var(--font-mono);
     font-size: var(--text-label);
     letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
     color: var(--color-dim);
+  }
+
+  /* 섹션 머리의 작은 앰버 글씨. 앞에 로고와 같은 각도의 사선이 붙는다. */
+  .u-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-amber);
+  }
+  .u-kicker::before {
+    content: "";
+    width: 14px;
+    height: 2px;
+    background: var(--color-amber);
+    transform: skewX(-20deg);
+  }
+
+  /* 카드 — 사이트의 기본 면. 둥근 모서리 + 위쪽 하이라이트 + 넓은 그늘 */
+  .u-card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* 앱 창 틀 */
+  .u-window {
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--color-edge);
+    background: var(--color-panel-2);
+    box-shadow: var(--shadow-window);
+  }
+
+  /* 사선 장식 — 로고의 앰버 사선을 그대로 기울인 막대 */
+  .u-slash {
+    background: linear-gradient(180deg, var(--color-amber), transparent 85%);
+    transform: skewX(-18deg);
+    border-radius: 6px;
+  }
+
+  /* 제목 강조 밑줄 — 사선으로 기운 앰버 띠 */
+  .u-underline {
+    position: relative;
+    white-space: nowrap;
+    color: var(--color-amber);
+  }
+  .u-underline::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    bottom: 0.02em;
+    height: 0.14em;
+    background: var(--color-amber);
+    opacity: 0.22;
+    transform: skewX(-20deg);
+    border-radius: 2px;
+  }
+
+  /* 히어로 뒤 격자 — 오른쪽 위에서 옅어지며 사라진다 */
+  .u-grid-bg {
+    background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
+  }
+
+  /* 살아 있음을 알리는 점 */
+  .u-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: u-pulse 2s infinite;
+  }
+  @keyframes u-pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 8px transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .u-pulse {
+      animation: none;
+    }
+  }
+
+  /* 줄 수 자르기 */
+  .u-clamp-1,
+  .u-clamp-2,
+  .u-clamp-3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .u-clamp-1 {
+    -webkit-line-clamp: 1;
+  }
+  .u-clamp-2 {
+    -webkit-line-clamp: 2;
+  }
+  .u-clamp-3 {
+    -webkit-line-clamp: 3;
   }
 
   /* 버전·용량·날짜 같은 기계 데이터 */

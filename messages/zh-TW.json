@@ -26,7 +26,20 @@
     "featured": "一個一個看",
     "prev": "上一個產品",
     "next": "下一個產品",
-    "wip": "正在做的東西"
+    "wip": "正在做的東西",
+    "latest": "最新紀錄",
+    "trustFree": "全部免費",
+    "trustNoAds": "無廣告",
+    "trustSource": "開源 {count} 個",
+    "unitProducts": "個",
+    "benchKicker": "正在工作台上",
+    "benchTitle": "最近在做的東西",
+    "benchLead": "不只展示完成品。這裡是最近改動的產品和它們最新的開發紀錄。",
+    "allChangelog": "全部開發紀錄",
+    "productsTitle": "已做好的 {count} 個",
+    "makerTitle": "做這些的只有一個人",
+    "makerBody": "把每天覺得不方便的東西一個個做出來。有問題或建議請留在留言板。",
+    "makerCta": "前往留言板"
   },
   "stats": {
     "products": "已完成",
@@ -59,10 +72,19 @@
     "size": "大小",
     "downloads": "下載次數",
     "platform": "執行環境",
-      "updated": "更新",
-      "status": "狀態",
-      "implementation": { "label": "實作", "implemented": "已實作", "in_progress": "實作中" },
-      "deployment": { "label": "部署", "deployed": "已部署", "not_deployed": "未部署", "suspended": "部署已停止" },
+    "updated": "更新",
+    "status": "狀態",
+    "implementation": {
+      "label": "實作",
+      "implemented": "已實作",
+      "in_progress": "實作中"
+    },
+    "deployment": {
+      "label": "部署",
+      "deployed": "已部署",
+      "not_deployed": "未部署",
+      "suspended": "部署已停止"
+    },
     "price": "價格",
     "source": "原始碼",
     "sourcePrivate": "未公開",
@@ -73,7 +95,8 @@
     "loginRequired": "下載需要先登入",
     "prevPage": "上一頁",
     "nextPage": "下一頁",
-    "count": "{count}"
+    "count": "{count}",
+    "details": "查看詳情"
   },
   "auth": {
     "signIn": "登入",

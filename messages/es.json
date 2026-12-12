@@ -26,7 +26,20 @@
     "featured": "De uno en uno",
     "prev": "Producto anterior",
     "next": "Producto siguiente",
-    "wip": "En lo que estoy trabajando"
+    "wip": "En lo que estoy trabajando",
+    "latest": "Reciente",
+    "trustFree": "Todo gratis",
+    "trustNoAds": "Sin anuncios",
+    "trustSource": "{count} de código abierto",
+    "unitProducts": "apps",
+    "benchKicker": "En el banco de trabajo",
+    "benchTitle": "En lo que estoy trabajando",
+    "benchLead": "No solo cosas terminadas. Estos son los productos que toqué hace poco y su última entrada de registro.",
+    "allChangelog": "Registro completo",
+    "productsTitle": "{count} cosas hechas",
+    "makerTitle": "Todo esto lo hace una sola persona",
+    "makerBody": "Construyo lo que me molesta en el día a día. Deja errores y peticiones en el foro.",
+    "makerCta": "Ir al foro"
   },
   "stats": {
     "products": "Hechos",
@@ -59,10 +72,19 @@
     "size": "Tamaño",
     "downloads": "Descargas",
     "platform": "Plataforma",
-      "updated": "Actualizado",
-      "status": "Estado",
-      "implementation": { "label": "Implementación", "implemented": "Implementado", "in_progress": "En desarrollo" },
-      "deployment": { "label": "Despliegue", "deployed": "Desplegado", "not_deployed": "Sin desplegar", "suspended": "Despliegue suspendido" },
+    "updated": "Actualizado",
+    "status": "Estado",
+    "implementation": {
+      "label": "Implementación",
+      "implemented": "Implementado",
+      "in_progress": "En desarrollo"
+    },
+    "deployment": {
+      "label": "Despliegue",
+      "deployed": "Desplegado",
+      "not_deployed": "Sin desplegar",
+      "suspended": "Despliegue suspendido"
+    },
     "price": "Precio",
     "source": "Código",
     "sourcePrivate": "Privado",
@@ -73,7 +95,8 @@
     "loginRequired": "Inicia sesión para descargar",
     "prevPage": "Página anterior",
     "nextPage": "Página siguiente",
-    "count": "{count}"
+    "count": "{count}",
+    "details": "Ver detalles"
   },
   "auth": {
     "signIn": "Iniciar sesión",

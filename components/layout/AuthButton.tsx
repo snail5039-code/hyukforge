@@ -32,7 +32,7 @@ export function AuthButton() {
   }, []);
 
   const cls =
-    "border px-[14px] py-[7px] font-mono text-[12px] tracking-tag transition-colors";
+    "inline-flex h-9 items-center whitespace-nowrap rounded-[10px] border px-[14px] text-[13.5px] font-semibold transition-colors";
 
   // 확인이 끝나기 전에는 자리만 잡아둔다. 로그인 버튼이 번쩍 나타났다
   // 사라지는 것보다 낫다.
@@ -51,7 +51,7 @@ export function AuthButton() {
     return (
       <Link
         href="/login"
-        className={`${cls} border-edge text-mute hover:border-amber hover:text-amber`}
+        className={`${cls} border-edge bg-panel text-ink hover:border-dim`}
       >
         {t("auth.signIn")}
       </Link>
@@ -62,7 +62,7 @@ export function AuthButton() {
     <span className="flex items-center gap-2">
       <Link
         href="/me"
-        className={`${cls} border-edge text-mute hover:border-amber hover:text-amber`}
+        className={`${cls} border-edge bg-panel text-ink hover:border-dim`}
       >
         {t("nav.shelf")}
       </Link>
@@ -71,7 +71,7 @@ export function AuthButton() {
         <input type="hidden" name="locale" value={locale} />
         <button
           type="submit"
-          className="font-mono text-[12px] tracking-tag text-dim transition-colors hover:text-ink"
+          className="whitespace-nowrap text-[13px] text-dim transition-colors hover:text-ink"
         >
           {t("auth.signOut")}
         </button>

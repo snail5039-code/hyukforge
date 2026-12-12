@@ -26,7 +26,20 @@
     "featured": "一个一个看",
     "prev": "上一个产品",
     "next": "下一个产品",
-    "wip": "正在做的东西"
+    "wip": "正在做的东西",
+    "latest": "最新记录",
+    "trustFree": "全部免费",
+    "trustNoAds": "无广告",
+    "trustSource": "开源 {count} 个",
+    "unitProducts": "个",
+    "benchKicker": "正在工作台上",
+    "benchTitle": "最近在做的东西",
+    "benchLead": "不只展示完成品。这里是最近改动的产品和它们最新的开发记录。",
+    "allChangelog": "全部开发记录",
+    "productsTitle": "已做好的 {count} 个",
+    "makerTitle": "做这些的只有一个人",
+    "makerBody": "把每天觉得不方便的东西一个个做出来。有问题或建议请留在留言板。",
+    "makerCta": "去留言板"
   },
   "stats": {
     "products": "已完成",
@@ -59,10 +72,19 @@
     "size": "大小",
     "downloads": "下载次数",
     "platform": "运行环境",
-      "updated": "更新",
-      "status": "状态",
-      "implementation": { "label": "实现", "implemented": "已实现", "in_progress": "实现中" },
-      "deployment": { "label": "部署", "deployed": "已部署", "not_deployed": "未部署", "suspended": "部署已停止" },
+    "updated": "更新",
+    "status": "状态",
+    "implementation": {
+      "label": "实现",
+      "implemented": "已实现",
+      "in_progress": "实现中"
+    },
+    "deployment": {
+      "label": "部署",
+      "deployed": "已部署",
+      "not_deployed": "未部署",
+      "suspended": "部署已停止"
+    },
     "price": "价格",
     "source": "源码",
     "sourcePrivate": "未公开",
@@ -73,7 +95,8 @@
     "loginRequired": "下载需要先登录",
     "prevPage": "上一页",
     "nextPage": "下一页",
-    "count": "{count}"
+    "count": "{count}",
+    "details": "查看详情"
   },
   "auth": {
     "signIn": "登录",

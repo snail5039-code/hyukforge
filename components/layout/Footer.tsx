@@ -5,7 +5,8 @@ export async function Footer() {
   const t = await getTranslations();
 
   return (
-    <footer className="mx-auto mt-[86px] flex max-w-page flex-wrap justify-between gap-5 border-t border-line px-gutter pb-14 pt-[30px] font-mono text-[12px] text-dim">
+    <footer className="mt-[88px] border-t border-line">
+      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-5 px-gutter pb-14 pt-9 text-[13px] text-dim">
       <span>{t("footer.rights", { year: new Date().getFullYear() })}</span>
       <div className="flex gap-[18px]">
         <a
@@ -28,6 +29,7 @@ export async function Footer() {
         <Link href="/legal/terms" className="transition-colors hover:text-amber">
           {t("footer.terms")}
         </Link>
+      </div>
       </div>
     </footer>
   );

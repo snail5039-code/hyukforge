@@ -26,7 +26,20 @@
     "featured": "Eines nach dem anderen",
     "prev": "Vorheriges Produkt",
     "next": "Nächstes Produkt",
-    "wip": "Woran ich gerade arbeite"
+    "wip": "Woran ich gerade arbeite",
+    "latest": "Neu",
+    "trustFree": "Alles kostenlos",
+    "trustNoAds": "Keine Werbung",
+    "trustSource": "{count} Open Source",
+    "unitProducts": "Apps",
+    "benchKicker": "Auf der Werkbank",
+    "benchTitle": "Woran ich gerade arbeite",
+    "benchLead": "Nicht nur Fertiges. Hier stehen die zuletzt bearbeiteten Produkte mit ihrem neuesten Logeintrag.",
+    "allChangelog": "Ganzes Änderungsprotokoll",
+    "productsTitle": "{count} Dinge gebaut",
+    "makerTitle": "Hinter allem steht eine Person",
+    "makerBody": "Ich baue, was mich im Alltag stört. Fehler und Wünsche gern ins Forum.",
+    "makerCta": "Zum Forum"
   },
   "stats": {
     "products": "Gebaut",
@@ -59,10 +72,19 @@
     "size": "Größe",
     "downloads": "Downloads",
     "platform": "Plattform",
-      "updated": "Aktualisiert",
-      "status": "Status",
-      "implementation": { "label": "Umsetzung", "implemented": "Umgesetzt", "in_progress": "In Arbeit" },
-      "deployment": { "label": "Bereitstellung", "deployed": "Bereitgestellt", "not_deployed": "Nicht bereitgestellt", "suspended": "Bereitstellung eingestellt" },
+    "updated": "Aktualisiert",
+    "status": "Status",
+    "implementation": {
+      "label": "Umsetzung",
+      "implemented": "Umgesetzt",
+      "in_progress": "In Arbeit"
+    },
+    "deployment": {
+      "label": "Bereitstellung",
+      "deployed": "Bereitgestellt",
+      "not_deployed": "Nicht bereitgestellt",
+      "suspended": "Bereitstellung eingestellt"
+    },
     "price": "Preis",
     "source": "Quellcode",
     "sourcePrivate": "Nicht öffentlich",
@@ -73,7 +95,8 @@
     "loginRequired": "Zum Herunterladen anmelden",
     "prevPage": "Vorherige Seite",
     "nextPage": "Nächste Seite",
-    "count": "{count}"
+    "count": "{count}",
+    "details": "Details"
   },
   "auth": {
     "signIn": "Anmelden",

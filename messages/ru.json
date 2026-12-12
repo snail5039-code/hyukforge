@@ -26,7 +26,20 @@
     "featured": "По одному",
     "prev": "Предыдущий продукт",
     "next": "Следующий продукт",
-    "wip": "Над чем работаю сейчас"
+    "wip": "Над чем работаю сейчас",
+    "latest": "Новое",
+    "trustFree": "Всё бесплатно",
+    "trustNoAds": "Без рекламы",
+    "trustSource": "Открытый код: {count}",
+    "unitProducts": "шт.",
+    "benchKicker": "На верстаке",
+    "benchTitle": "Над чем я сейчас работаю",
+    "benchLead": "Не только готовое. Здесь продукты, которые я трогал последними, и их свежая запись в журнале.",
+    "allChangelog": "Весь журнал",
+    "productsTitle": "Сделано: {count}",
+    "makerTitle": "Всё это делает один человек",
+    "makerBody": "Делаю то, что мешает мне каждый день. Ошибки и пожелания оставляйте на форуме.",
+    "makerCta": "На форум"
   },
   "stats": {
     "products": "Сделано",
@@ -59,10 +72,19 @@
     "size": "Размер",
     "downloads": "Скачиваний",
     "platform": "Платформа",
-      "updated": "Обновлено",
-      "status": "Статус",
-      "implementation": { "label": "Реализация", "implemented": "Реализовано", "in_progress": "В разработке" },
-      "deployment": { "label": "Развёртывание", "deployed": "Развёрнуто", "not_deployed": "Не развёрнуто", "suspended": "Развёртывание остановлено" },
+    "updated": "Обновлено",
+    "status": "Статус",
+    "implementation": {
+      "label": "Реализация",
+      "implemented": "Реализовано",
+      "in_progress": "В разработке"
+    },
+    "deployment": {
+      "label": "Развёртывание",
+      "deployed": "Развёрнуто",
+      "not_deployed": "Не развёрнуто",
+      "suspended": "Развёртывание остановлено"
+    },
     "price": "Цена",
     "source": "Исходники",
     "sourcePrivate": "Закрытый",
@@ -73,7 +95,8 @@
     "loginRequired": "Войдите, чтобы скачать",
     "prevPage": "Предыдущая страница",
     "nextPage": "Следующая страница",
-    "count": "{count}"
+    "count": "{count}",
+    "details": "Подробнее"
   },
   "auth": {
     "signIn": "Войти",

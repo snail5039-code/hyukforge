@@ -12,7 +12,7 @@ export default async function Preview({
     <HomeSections
       products={PRODUCTS.slice(0, 6)}
       stats={STATS}
-      changelog={CHANGELOG.slice(0, 4)}
+      changelog={CHANGELOG}
       notices={NOTICES.slice(0, 3)}
     />
   );

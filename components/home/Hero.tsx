@@ -1,177 +1,178 @@
 import { getTranslations } from "next-intl/server";
-import { Btn, Label } from "@/components/ui";
-import { AppWindow } from "@/components/product/AppWindow";
-import { platformLabel } from "@/lib/format";
-import { imageUrl, isUnoptimized } from "@/lib/images";
-import type { Product } from "@/lib/queries/products";
-import type { Notice } from "@/lib/queries/notices";
-import { NoticePanel } from "./NoticePanel";
+import { Link } from "@/i18n/navigation";
+import { Btn } from "@/components/ui";
+import { AppWindow, PhoneFrame } from "@/components/product/AppWindow";
+import { monthDay } from "@/lib/format";
+import { imageUrl, isPortrait, isUnoptimized } from "@/lib/images";
+import type { Product, Stats } from "@/lib/queries/products";
+import type { ChangelogEntry } from "@/lib/queries/changelog";
 
 /**
- * 히어로. 비대칭 44:56으로 나눈다 — 반반은 기계적으로 보인다.
- * 오른쪽은 3D 렌더가 아니라 실제 앱 화면이 들어갈 자리다.
+ * 히어로. 왼쪽은 말, 오른쪽은 실제로 만든 것.
  *
- * 오른쪽에 무엇이 오는지는 있는 것 중에서 고른다.
- *   1. 공지 — 홈에 공지가 들어갈 자리가 여기뿐이다 (제품·개발 기록은 아래에 있다)
- *   2. 대표 제품 스크린샷
- *   3. CSS 로 만든 모형 — 둘 다 없을 때만
- * 지어낸 제품을 첫 화면에 크게 걸어두면 "숫자는 진짜만" 이라고 써둔 것과
- * 어긋난다 (docs/DESIGN.md 글쓰기 규칙). 그래서 모형은 마지막 수단이다.
+ * 오른쪽 무대에는 대표 제품의 실제 화면을 원근감 있게 세우고, 다른 제품 하나를
+ * 폰(세로 캡처) 또는 작은 창으로 겹친다. 떠 있는 카드 두 장의 숫자도 DB 값이다.
+ * 지어낸 제품이나 수치를 첫 화면에 걸지 않는다 (docs/DESIGN.md "숫자는 진짜만").
  */
 export async function Hero({
-  product,
-  notices = [],
+  featured,
+  second,
+  latest,
+  stats,
+  sourceCount,
 }: {
-  product?: Product | null;
-  notices?: Notice[];
+  featured: Product | null;
+  /** 무대에 겹쳐 세울 두 번째 제품. 스크린샷이 있는 것만 온다. */
+  second: Product | null;
+  /** 가장 최근 개발 기록 */
+  latest: ChangelogEntry | null;
+  stats: Stats;
+  /** 소스를 공개한 제품 수 */
+  sourceCount: number;
 }) {
   const t = await getTranslations();
-  const shot = product?.images[0];
+  const shot = featured?.images[0];
+  const secondShot = second?.images[0];
+
+  const trust = [
+    t("home.trustFree"),
+    t("home.trustNoAds"),
+    ...(sourceCount > 0 ? [t("home.trustSource", { count: sourceCount })] : []),
+  ];
 
   return (
-    <section className="grid items-start gap-16 pb-[76px] pt-[92px] lg:grid-cols-[minmax(0,44fr)_minmax(0,56fr)]">
-      <div>
-        <Label>{t("home.eyebrow")}</Label>
-        <h1 className="mb-[22px] mt-[18px] text-[clamp(30px,4.2vw,50px)] font-bold leading-[1.18] tracking-[-0.03em]">
-          {t.rich("home.headline", {
-            br: () => <br />,
-            accent: (chunks) => (
-              <em className="not-italic text-amber">{chunks}</em>
-            ),
-          })}
-        </h1>
-        <p className="max-w-[34ch] text-[15.5px] text-mute">{t("home.lead")}</p>
+    <section className="relative overflow-hidden pb-10 pt-16 lg:pt-[84px]">
+      <div className="u-grid-bg pointer-events-none absolute inset-0" />
 
-        <div className="mt-[30px] flex flex-wrap gap-[10px]">
-          <Btn href="/products" variant="primary">
-            {t("home.ctaProducts")}
-          </Btn>
-          <Btn href="/changelog">{t("home.ctaChangelog")}</Btn>
+      <div className="relative mx-auto grid max-w-page grid-cols-1 items-center gap-12 px-gutter lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)]">
+        <div>
+          {latest && (
+            <Link
+              href={latest.productSlug ? `/products/${latest.productSlug}` : "/changelog"}
+              className="inline-flex max-w-full items-center gap-[10px] rounded-full lg:max-w-[560px] border border-edge bg-panel py-[6px] pl-2 pr-[14px] text-[13px] text-mute shadow-card transition-colors hover:border-dim"
+            >
+              <span className="inline-flex shrink-0 items-center gap-[6px] rounded-full bg-[color-mix(in_srgb,var(--color-office)_18%,transparent)] px-[9px] py-[3px] text-[11.5px] font-bold text-office">
+                <i className="u-pulse" />
+                {t("home.latest")} · {monthDay(latest.date)}
+              </span>
+              <span className="truncate">
+                {latest.productName && (
+                  <b className="font-semibold text-ink">{latest.productName} — </b>
+                )}
+                {latest.body}
+              </span>
+            </Link>
+          )}
+
+          <h1 className="mb-[22px] mt-[26px] text-[clamp(38px,5.4vw,64px)] font-extrabold leading-[1.08] tracking-[-0.045em]">
+            {t.rich("home.headline", {
+              br: () => <br />,
+              accent: (chunks) => <span className="u-underline">{chunks}</span>,
+            })}
+          </h1>
+          <p className="max-w-[30em] text-[17px] leading-[1.75] text-mute">
+            {t("home.lead")}
+          </p>
+
+          <div className="mb-[22px] mt-8 flex flex-wrap gap-[10px]">
+            <Btn href="/products" variant="primary" size="lg">
+              {t("home.ctaProducts")} <span>→</span>
+            </Btn>
+            <Btn href="/changelog" size="lg">
+              {t("home.ctaChangelog")}
+            </Btn>
+          </div>
+
+          <ul className="flex flex-wrap gap-x-[18px] gap-y-2 text-[13px] text-dim">
+            {trust.map((item) => (
+              <li key={item} className="flex items-center gap-[6px]">
+                <svg
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  className="text-amber"
+                  aria-hidden
+                >
+                  <path d="m3 7.5 2.5 2.5L11 4" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <p className="mt-5 border-l border-edge pl-3 text-[13px] text-dim">
-          {t("home.privacyNote")}
-        </p>
-      </div>
+        {featured && shot ? (
+          <div className="relative hidden h-[500px] [perspective:1600px] lg:block">
+            {/* 로고의 앰버 사선 두 줄 */}
+            <div className="u-slash absolute -top-10 right-[120px] h-[560px] w-[90px] opacity-[0.16]" />
+            <div className="u-slash absolute -top-10 right-10 h-[560px] w-[26px] opacity-10" />
 
-      {notices.length > 0 ? (
-        <NoticePanel notices={notices} />
-      ) : shot && product ? (
-        <AppWindow
-          title={product.name}
-          footLeft={
-            product.latest
-              ? `v${product.latest.version.replace(/^v/, "")}`
-              : undefined
-          }
-          footRight={
-            product.platforms.length ? platformLabel(product.platforms) : undefined
-          }
-          src={imageUrl(shot.path)}
-          unoptimized={isUnoptimized(shot.path)}
-          alt={shot.alt ?? product.name}
-        />
-      ) : (
-        <HeroWindow />
-      )}
+            <AppWindow
+              title={featured.name}
+              src={imageUrl(shot.path)}
+              unoptimized={isUnoptimized(shot.path)}
+              alt={shot.alt ?? featured.name}
+              preload
+              className="absolute left-0 top-[30px] h-[350px] w-[540px] origin-left [transform:rotateY(-9deg)_rotateX(3deg)]"
+              imageClassName="min-h-0 w-full flex-1 object-cover object-left-top"
+            />
+
+            {second && secondShot &&
+              (isPortrait(second.slug) ? (
+                <PhoneFrame
+                  src={imageUrl(secondShot.path)}
+                  alt={secondShot.alt ?? second.name}
+                  unoptimized={isUnoptimized(secondShot.path)}
+                  className="absolute right-[10px] top-[120px] h-[380px] w-[182px]"
+                />
+              ) : (
+                <AppWindow
+                  title={second.name}
+                  compact
+                  src={imageUrl(secondShot.path)}
+                  unoptimized={isUnoptimized(secondShot.path)}
+                  alt={secondShot.alt ?? second.name}
+                  className="absolute right-0 top-[200px] h-[230px] w-[320px]"
+                  imageClassName="min-h-0 w-full flex-1 object-cover object-left-top"
+                />
+              ))}
+
+            <FloatCard className="-left-5 bottom-[30px] w-[210px]">
+              <small>{t("stats.updated")}</small>
+              <b className="font-mono">{monthDay(stats.lastUpdated)}</b>
+              {latest?.productName && (
+                <span className="mt-1 block truncate text-dim">
+                  {latest.productName}
+                </span>
+              )}
+            </FloatCard>
+
+            <FloatCard className="-top-[6px] left-[360px]">
+              <small>{t("stats.products")}</small>
+              <b>{stats.productCount}</b>
+              <span className="text-dim"> {t("home.unitProducts")}</span>
+            </FloatCard>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }
 
-/**
- * 스크린샷이 없을 때만 쓰는 UI 모형.
- * 대표 제품에 스크린샷이 올라오면 위에서 실제 캡처로 바뀐다.
- *
- * 이 안의 글자는 번역하지 않는다. 스크린샷을 대신하는 자리이고,
- * 실제 캡처 이미지는 어느 언어로 찍혔든 그대로 쓰기 때문이다.
- * 화면에 보이는 UI 문구(버튼·라벨)는 messages/*.json 에 있다.
- */
-function HeroWindow() {
-  const rows = [
-    ["2026_계약서_최종.pdf", "문서 / 계약", "1.2 MB", true],
-    ["capture_0814.png", "이미지 / 캡처", "820 KB", false],
-    ["setup_v1.2.0.exe", "설치파일", "24.5 MB", false],
-    ["회의록_사본(2).docx", "중복 의심", "96 KB", false],
-    ["backup_0731.zip", "압축 / 백업", "412 MB", false],
-    ["invoice_july.xlsx", "문서 / 정산", "44 KB", false],
-  ] as const;
-
+function FloatCard({
+  className,
+  children,
+}: {
+  className: string;
+  children: React.ReactNode;
+}) {
   return (
-    <AppWindow
-      title="File Organizer — D:\Downloads"
-      footLeft="규칙 12개 적용"
-      footRight="v1.2.0 · Windows 10/11"
+    <div
+      className={`absolute rounded-[14px] border border-edge bg-[color-mix(in_srgb,var(--color-panel)_88%,transparent)] px-[14px] py-3 text-[12.5px] shadow-float backdrop-blur-[10px] [&_b]:text-[20px] [&_b]:font-bold [&_b]:tracking-[-0.02em] [&_small]:mb-[3px] [&_small]:block [&_small]:text-[11.5px] [&_small]:text-dim ${className}`}
     >
-      <div className="grid min-h-[296px] grid-cols-[132px_1fr]">
-        <div className="border-r border-line py-3">
-          {["모든 파일", "중복 항목", "규칙 12", "제외 목록", "기록"].map(
-            (label, i) => (
-              <span
-                key={label}
-                className={`block border-l-2 px-[14px] py-[6px] font-mono text-[12px] ${
-                  i === 0
-                    ? "border-l-amber bg-[#141210] text-amber"
-                    : "border-l-transparent text-mute"
-                }`}
-              >
-                {label}
-              </span>
-            ),
-          )}
-        </div>
-
-        <div>
-          <table className="w-full border-collapse font-mono text-[12px]">
-            <thead>
-              <tr>
-                {["이름", "분류 결과", "크기"].map((h) => (
-                  <th
-                    key={h}
-                    className="border-b border-line px-[14px] py-[9px] text-left font-normal tracking-btn text-dim"
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(([name, kind, size, hit]) => (
-                <tr key={name}>
-                  <td
-                    className={`border-b border-[#151312] px-[14px] py-[7px] ${
-                      hit ? "text-ink" : "text-mute"
-                    }`}
-                  >
-                    {hit && <span className="text-amber">▸ </span>}
-                    {name}
-                  </td>
-                  <td
-                    className={`border-b border-[#151312] px-[14px] py-[7px] ${
-                      hit ? "text-ink" : "text-mute"
-                    }`}
-                  >
-                    {kind}
-                  </td>
-                  <td
-                    className={`border-b border-[#151312] px-[14px] py-[7px] ${
-                      hit ? "text-ink" : "text-mute"
-                    }`}
-                  >
-                    {size}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          <div className="px-[14px] py-3">
-            <span className="u-label">정리 중 · 1,284개 중 873개</span>
-            <div className="mt-[2px] h-[3px] bg-[#1A1815]">
-              <span className="block h-[3px] w-[68%] bg-amber" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </AppWindow>
+      {children}
+    </div>
   );
 }

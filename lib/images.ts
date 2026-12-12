@@ -28,3 +28,14 @@ export function imageUrl(path: string): string {
 export function isUnoptimized(path: string): boolean {
   return !/^https?:\/\//.test(path);
 }
+
+/**
+ * 스크린샷이 폰 세로 캡처인 제품.
+ * 가로 창 틀에 그대로 넣으면 이미지가 화면 몇 배로 길어진다. 이 제품들은 폰 틀에 담는다.
+ * 원래 ProductDetail 안에만 있던 목록이다. 홈·목록 카드도 같은 규칙을 쓰게 꺼냈다.
+ */
+const PORTRAIT_SHOTS = new Set(["lastcall", "financial-ai-agent"]);
+
+export function isPortrait(slug: string): boolean {
+  return PORTRAIT_SHOTS.has(slug);
+}

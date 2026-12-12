@@ -26,7 +26,7 @@ export function ThemeToggle({ label }: { label: string }) {
       type="button"
       onClick={toggle}
       aria-label={label}
-      className="grid size-[30px] shrink-0 place-items-center border border-transparent font-mono text-[13px] text-dim transition-colors hover:text-ink"
+      className="grid size-9 shrink-0 place-items-center rounded-[10px] border border-line bg-panel text-[14px] text-mute transition-colors hover:border-edge hover:text-ink"
     >
       {/* 단어 대신 모노스페이스 기호 한 글자 — 좁은 화면에서 네비바가 줄바꿈되던 것을 고쳤다 */}
       <span data-theme-label="dark">☀</span>

@@ -30,7 +30,7 @@ export function MobileMenu({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={t("nav.menu")}
-        className="flex h-[34px] w-[34px] flex-col items-center justify-center gap-[5px] border border-edge transition-colors hover:border-ink"
+        className="flex size-9 flex-col items-center justify-center gap-[5px] rounded-[10px] border border-line bg-panel transition-colors hover:border-edge"
       >
         <span className="block h-px w-[15px] bg-mute" />
         <span className="block h-px w-[15px] bg-mute" />
@@ -45,9 +45,9 @@ export function MobileMenu({
             aria-hidden
             tabIndex={-1}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 top-[58px] z-10 cursor-default"
+            className="fixed inset-0 top-16 z-10 cursor-default"
           />
-          <nav className="absolute left-0 right-0 top-full z-20 border-b border-edge bg-bg">
+          <nav className="absolute left-0 right-0 top-full z-20 border-b border-edge bg-bg shadow-float">
             <ul className="mx-auto max-w-page px-gutter">
               {items.map((it) => (
                 <li key={it.href} className="border-t border-line first:border-t-0">
