@@ -13,7 +13,7 @@ export async function LoginPage() {
   return (
     <main className="mx-auto flex max-w-page justify-center px-gutter pb-24 pt-[92px]">
       <div className="w-full max-w-[380px]">
-        <h1 className="text-[24px] font-bold tracking-[-0.02em]">
+        <h1 className="text-[28px] font-extrabold tracking-[-0.035em]">
           {t("auth.signIn")}
         </h1>
         <p className="mt-3 text-[13.5px] text-mute">{t("home.privacyNote")}</p>

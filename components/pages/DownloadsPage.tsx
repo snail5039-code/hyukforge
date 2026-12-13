@@ -35,8 +35,8 @@ export async function DownloadsPage({
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-10">
-      <header className="border-b border-line pb-7 pt-[68px]">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em]">
+      <header className="pb-7 pt-16">
+        <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
           {t("section.downloads")}
         </h1>
         <p className="mt-2 text-[14px] text-mute">
@@ -51,18 +51,18 @@ export async function DownloadsPage({
       </div>
 
       {downloadable.length === 0 ? (
-        <p className="border-b border-line py-16 text-center text-[13.5px] text-dim">
+        <p className="u-card py-16 text-center text-[14px] text-dim">
           {search ? t("search.none", { term: search }) : t("common.empty")}
         </p>
       ) : (
-        <div className="overflow-x-auto">
+        <div className="u-card overflow-x-auto px-3">
           <table className="w-full min-w-[760px] border-collapse">
             <thead>
               <tr>
                 {heads.map((h, i) => (
                   <th
                     key={i}
-                    className="border-b border-edge px-3 py-[10px] text-left font-mono text-[11px] font-normal uppercase tracking-label text-dim"
+                    className="border-b border-line px-3 pb-[10px] pt-4 text-left text-[12px] font-medium text-dim"
                   >
                     {h}
                   </th>

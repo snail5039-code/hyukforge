@@ -65,7 +65,7 @@ export function CommentSection({
       )}
 
       {comments.length === 0 ? (
-        <p className="border-y border-line py-10 text-center text-[13.5px] text-dim">
+        <p className="u-card py-10 text-center text-[14px] text-dim">
           {t("board.commentEmpty")}
         </p>
       ) : (

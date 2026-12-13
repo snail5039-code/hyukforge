@@ -35,8 +35,8 @@ export async function BoardPage({
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-10">
-      <header className="border-b border-line pb-7 pt-[68px]">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em]">
+      <header className="pb-7 pt-16">
+        <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
           {t(`board.${board}`)}
         </h1>
         <p className="mt-3 max-w-[62ch] text-[14px] text-mute">
@@ -45,16 +45,16 @@ export async function BoardPage({
       </header>
 
       {/* 게시판 전환 + 글쓰기 */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-4">
-        <ul className="flex items-center gap-5">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-5">
+        <ul className="flex items-center gap-[2px] rounded-[12px] border border-line bg-panel p-1">
           {BOARDS.map((b) => (
             <li key={b}>
               <Link
                 href={`/board/${b}`}
                 className={
                   b === board
-                    ? "font-mono text-[12px] tracking-tag text-amber"
-                    : "font-mono text-[12px] tracking-tag text-dim transition-colors hover:text-ink"
+                    ? "rounded-[8px] bg-panel-3 px-3 py-[6px] text-[13.5px] font-semibold text-ink"
+                    : "rounded-[8px] px-3 py-[6px] text-[13.5px] text-mute transition-colors hover:text-ink"
                 }
               >
                 {t(`board.${b}`)}
@@ -70,16 +70,16 @@ export async function BoardPage({
       </div>
 
       {posts.length === 0 ? (
-        <p className="border-b border-line py-16 text-center text-[13.5px] text-dim">
+        <p className="u-card py-16 text-center text-[14px] text-dim">
           {search ? t("board.searchNone") : t("board.empty")}
         </p>
       ) : (
-        <ul>
+        <ul className="u-card overflow-hidden px-6">
           {posts.map((p) => (
-            <li key={p.id} className="group border-b border-line">
+            <li key={p.id} className="group border-t border-line first:border-t-0">
               <Link
                 href={`/board/${board}/${p.id}`}
-                className="flex flex-wrap items-baseline gap-x-4 gap-y-2 py-[15px] transition-colors group-hover:bg-panel"
+                className="flex flex-wrap items-baseline gap-x-4 gap-y-2 py-4"
               >
                 {p.isPinned && (
                   <span className="font-mono text-tag tracking-tag text-amber">

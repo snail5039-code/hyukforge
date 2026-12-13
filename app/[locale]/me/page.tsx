@@ -70,8 +70,8 @@ export default async function MyShelf({
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-10">
-      <header className="border-b border-line pb-7 pt-[68px]">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em]">
+      <header className="pb-7 pt-16">
+        <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
           {t("nav.shelf")}
         </h1>
       </header>
@@ -94,7 +94,7 @@ export default async function MyShelf({
           </div>
 
           {rows.length === 0 ? (
-            <p className="border-y border-line py-10 text-center text-[13.5px] text-dim">
+            <p className="u-card py-10 text-center text-[14px] text-dim">
               {t("common.empty")}
             </p>
           ) : (

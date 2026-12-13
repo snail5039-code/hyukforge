@@ -48,8 +48,8 @@ export default async function LegalPage({ params }: { params: Promise<Params> })
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-16">
-      <header className="border-b border-line pb-7 pt-[68px]">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em]">
+      <header className="pb-7 pt-16">
+        <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
           {document.title}
         </h1>
         <p className="mt-3 font-mono text-[12px] text-dim">

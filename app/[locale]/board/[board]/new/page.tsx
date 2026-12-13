@@ -35,7 +35,7 @@ export default async function NewPost({ params }: { params: Promise<Params> }) {
       </nav>
 
       <header className="border-b border-line pb-7">
-        <h1 className="text-[24px] font-bold tracking-[-0.02em]">
+        <h1 className="text-[28px] font-extrabold tracking-[-0.035em]">
           {t("board.write")}
         </h1>
       </header>

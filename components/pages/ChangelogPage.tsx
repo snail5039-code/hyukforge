@@ -72,8 +72,8 @@ export async function ChangelogPage({
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-10">
-      <header className="border-b border-line pb-7 pt-[68px]">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em]">
+      <header className="pb-7 pt-16">
+        <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
           {t("section.changelog")}
         </h1>
         <p className="mt-2 max-w-[52ch] text-[14px] text-mute">
@@ -82,7 +82,7 @@ export async function ChangelogPage({
       </header>
 
       {months.length === 0 ? (
-        <p className="border-b border-line py-16 text-center text-[13.5px] text-dim">
+        <p className="u-card py-16 text-center text-[14px] text-dim">
           {t("common.empty")}
         </p>
       ) : (
@@ -96,11 +96,13 @@ export async function ChangelogPage({
               <span className="u-label">{t("changelog.count", { count: shown.length })}</span>
             </div>
             {shown.length === 0 ? (
-              <p className="border-y border-line py-10 text-center text-[13.5px] text-dim">
+              <p className="u-card py-10 text-center text-[14px] text-dim">
                 {t("common.empty")}
               </p>
             ) : (
-              <ChangelogList entries={shown} />
+              <div className="u-card px-6 py-2">
+                <ChangelogList entries={shown} />
+              </div>
             )}
           </div>
 

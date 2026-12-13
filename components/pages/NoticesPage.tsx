@@ -19,28 +19,28 @@ export async function NoticesPage({ notices }: { notices: Notice[] }) {
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-10">
-      <header className="border-b border-line pb-7 pt-[68px]">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em]">
+      <header className="pb-7 pt-16">
+        <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
           {t("section.notices")}
         </h1>
       </header>
 
       {notices.length === 0 ? (
-        <p className="border-b border-line py-16 text-center text-[13.5px] text-dim">
+        <p className="u-card py-16 text-center text-[14px] text-dim">
           {t("common.empty")}
         </p>
       ) : (
-        <ul className="border-t border-edge">
+        <ul className="u-card overflow-hidden px-6 [&>li:first-child>a]:border-t-0">
           {notices.map((n) => (
             <li key={n.id}>
               <Link
                 href={`/notices/${n.slug}`}
-                className="group block border-b border-line py-[17px] transition-colors hover:bg-panel"
+                className="group block border-t border-line py-[18px]"
               >
                 <span className="grid items-baseline gap-[18px] md:grid-cols-[1fr_104px]">
                   <span className="flex items-baseline gap-[10px]">
                     {n.isPinned && (
-                      <span className="shrink-0 border border-amber px-[6px] py-[1px] font-mono text-[9px] tracking-tag text-amber">
+                      <span className="shrink-0 rounded-[5px] bg-[color-mix(in_srgb,var(--color-amber)_16%,transparent)] px-[6px] py-[2px] text-[10.5px] font-bold text-amber">
                         {t("notice.pinned")}
                       </span>
                     )}
@@ -50,7 +50,7 @@ export async function NoticesPage({ notices }: { notices: Notice[] }) {
                   </span>
                   <time
                     dateTime={n.publishedAt ?? undefined}
-                    className="font-mono text-data text-dim md:text-right"
+                    className="text-[12.5px] text-dim md:text-right"
                   >
                     {shortDate(n.publishedAt)}
                   </time>

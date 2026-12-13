@@ -26,8 +26,8 @@ export async function SearchPage({ result }: { result: SearchResult }) {
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-10">
-      <header className="border-b border-line pb-7 pt-[68px]">
-        <h1 className="text-[28px] font-bold tracking-[-0.02em]">
+      <header className="pb-7 pt-16">
+        <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
           {t("search.title")}
         </h1>
         <p className="mt-2 max-w-[62ch] text-[14px] text-mute">
@@ -40,11 +40,11 @@ export async function SearchPage({ result }: { result: SearchResult }) {
 
       {/* 검색어가 없을 때는 "없습니다" 가 아니라 안내를 낸다 — 아직 찾지 않았다 */}
       {!term ? (
-        <p className="border-b border-line py-16 text-center text-[13.5px] text-dim">
+        <p className="u-card py-16 text-center text-[14px] text-dim">
           {t("search.prompt")}
         </p>
       ) : groups.length === 0 ? (
-        <p className="border-b border-line py-16 text-center text-[13.5px] text-dim">
+        <p className="u-card py-16 text-center text-[14px] text-dim">
           {t("search.none", { term })}
         </p>
       ) : (

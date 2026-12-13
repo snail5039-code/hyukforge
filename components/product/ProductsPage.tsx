@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { ProductTable } from "./ProductTable";
+import { ProductGrid } from "./ProductCard";
 import { SearchBox } from "@/components/search/SearchBox";
 import { categoryVar } from "@/lib/format";
 import { AdminLink } from "@/components/admin/AdminOnly";
@@ -17,9 +17,8 @@ const CATEGORIES: CategorySlug[] = [
 /**
  * 제품 목록.
  *
- * 분류를 카드 타일 5개로 늘어놓지 않고 필터 줄 하나로 낸다.
- * 이모지 타일은 성의 없어 보이고, 무엇보다 목록보다 자리를 더 차지한다.
- * (docs/DESIGN.md 1장)
+ * 분류는 카드 타일로 늘어놓지 않고 알약 모양 필터 한 줄로 낸다.
+ * 목록 자체는 스크린샷이 보이는 카드 격자다 (ProductCard).
  */
 export async function ProductsPage({
   products,
@@ -57,22 +56,27 @@ export async function ProductsPage({
 
   return (
     <main className="mx-auto max-w-page px-gutter pb-10">
-      <header className="border-b border-line pb-7 pt-[68px]">
+      <header className="pt-16">
         <div className="flex flex-wrap items-center gap-4">
-          <h1 className="text-[28px] font-bold tracking-[-0.02em]">
-            {t("section.products")}
-          </h1>
+          <div>
+            <div className="u-kicker mb-[10px]">HyukForge</div>
+            <h1 className="text-[32px] font-extrabold tracking-[-0.04em] sm:text-[40px]">
+              {t("section.products")}
+            </h1>
+          </div>
           {/* 관리자에게만 보인다 */}
           <span className="ml-auto flex gap-2">
             <AdminLink href={`/${locale}/admin/products/new`}>+ 새 제품</AdminLink>
             <AdminLink href={`/${locale}/admin`}>관리</AdminLink>
           </span>
         </div>
-        <p className="mt-2 text-[14px] text-mute">{t("home.lead")}</p>
+        <p className="mt-3 max-w-[40em] text-[16px] leading-[1.7] text-mute">
+          {t("home.lead")}
+        </p>
       </header>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 py-6">
-        <nav className="flex flex-wrap gap-[2px]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pb-7 pt-8">
+        <nav className="inline-flex flex-wrap gap-[2px] rounded-[12px] border border-line bg-panel p-1">
           <FilterLink
             href={href()}
             label={t("category.all")}
@@ -101,11 +105,11 @@ export async function ProductsPage({
       </div>
 
       {search && shown.length === 0 ? (
-        <p className="border-y border-line py-10 text-center text-[13.5px] text-dim">
+        <p className="u-card py-12 text-center text-[14px] text-dim">
           {t("search.none", { term: search })}
         </p>
       ) : (
-        <ProductTable products={shown} />
+        <ProductGrid products={shown} />
       )}
     </main>
   );
@@ -127,13 +131,20 @@ function FilterLink({
   return (
     <Link
       href={href}
-      className={`border px-[15px] py-2 font-mono text-[12px] tracking-tag transition-colors ${
-        on ? "border-edge text-ink" : "border-transparent text-dim hover:text-ink"
+      className={`inline-flex items-center gap-[6px] rounded-[9px] px-[13px] py-[7px] text-[13.5px] font-medium transition-colors ${
+        on
+          ? "bg-panel-3 text-ink shadow-[inset_0_1px_0_rgb(255_240_220/0.05)]"
+          : "text-mute hover:text-ink"
       }`}
-      style={on && color ? { color: `var(${color})`, borderColor: `var(${color})` } : undefined}
     >
+      {color && (
+        <i
+          className="size-[7px] -skew-x-[18deg] rounded-[2px]"
+          style={{ background: `var(${color})` }}
+        />
+      )}
       {label}
-      <sup className="ml-[5px] text-[9px] text-dim">{count}</sup>
+      <sup className="text-[11px] font-medium text-dim">{count}</sup>
     </Link>
   );
 }

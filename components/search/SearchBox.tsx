@@ -64,8 +64,8 @@ export function SearchBox({
         aria-label={t("search.title")}
         className={
           big
-            ? "min-w-0 flex-1 border border-edge bg-panel px-4 py-[10px] text-[14px] text-ink placeholder:text-dim focus:border-amber focus:outline-none sm:max-w-[420px]"
-            : "w-[150px] border border-edge bg-panel px-3 py-[7px] font-mono text-[12px] text-ink placeholder:text-dim focus:border-amber focus:outline-none sm:w-[200px]"
+            ? "h-11 min-w-0 flex-1 border border-edge bg-panel px-4 text-[14px] text-ink placeholder:text-dim focus:border-amber focus:outline-none sm:max-w-[420px]"
+            : "h-10 w-[160px] border border-edge bg-panel px-3 text-[13.5px] text-ink placeholder:text-dim focus:border-amber focus:outline-none sm:w-[200px]"
         }
         autoFocus={big}
       />
@@ -77,8 +77,8 @@ export function SearchBox({
         type="submit"
         className={
           big
-            ? "border border-amber bg-amber px-5 py-[11px] font-mono text-[12px] font-semibold tracking-btn text-on-amber transition-colors hover:border-amber-hi hover:bg-amber-hi"
-            : "border border-edge px-3 py-[7px] font-mono text-[12px] text-ink transition-colors hover:border-ink"
+            ? "h-11 rounded-btn bg-amber px-5 text-[14px] font-semibold text-on-amber transition-colors hover:border-amber-hi hover:bg-amber-hi"
+            : "h-10 rounded-btn border border-edge bg-panel px-4 text-[13.5px] font-semibold text-ink transition-colors hover:border-dim"
         }
       >
         {t("search.title")}
@@ -91,7 +91,7 @@ export function SearchBox({
             setValue("");
             go("");
           }}
-          className="font-mono text-[12px] text-dim transition-colors hover:text-ink"
+          className="text-[13px] text-dim transition-colors hover:text-ink"
         >
           {t("search.clear")}
         </button>
